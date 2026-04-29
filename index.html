@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threads & Co – Premium Fashion for Women</title>
+  <meta name="description" content="Discover the latest trends in Jeans, Tops, and Kurtis at Threads & Co. Shop premium women's fashion online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-t">Threads</span><span class="logo-amp">&</span><span class="logo-co">Co</span>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home"      class="nav-link active" id="nl-home">Home</a>
+        <a href="#new"       class="nav-link" id="nl-new">New Arrivals</a>
+        <a href="#kurtis"    class="nav-link" id="nl-kurtis">Kurtis</a>
+        <a href="#jeans"     class="nav-link" id="nl-jeans">Jeans</a>
+        <a href="#tops"      class="nav-link" id="nl-tops">Tops</a>
+        <a href="#offers"    class="nav-link" id="nl-offers">Offers</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge" id="wishBadge">0</span>
+        </button>
+        <button class="icon-btn" id="cartToggle" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== SEARCH BAR ===================== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search jeans, kurtis, tops…" autocomplete="off" />
+      <button id="closeSearch" aria-label="Close">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background-color:#1a0030;">
+        <div class="hero-slide-content">
+          <p class="hero-tag">New Collection 2026</p>
+          <h1 class="hero-title">Effortless Style,<br/><em>Timeless Grace</em></h1>
+          <p class="hero-sub">Discover hand-picked kurtis, designer jeans & trending tops</p>
+          <div class="hero-btns">
+            <a href="#kurtis" class="btn btn-gold">Shop Kurtis</a>
+            <a href="#jeans" class="btn btn-outline">Explore Jeans</a>
+          </div>
+        </div>
+        <div class="hero-visual kurti-hero"></div>
+      </div>
+      <div class="hero-slide" style="background-color:#001228;">
+        <div class="hero-slide-content">
+          <p class="hero-tag">Denim Season</p>
+          <h1 class="hero-title">Rule Every<br/><em>Street Corner</em></h1>
+          <p class="hero-sub">Skinny, wide-leg, flared & more – find your perfect denim fit</p>
+          <div class="hero-btns">
+            <a href="#jeans" class="btn btn-gold">Shop Jeans</a>
+            <a href="#tops" class="btn btn-outline">Match with Tops</a>
+          </div>
+        </div>
+        <div class="hero-visual jeans-hero"></div>
+      </div>
+      <div class="hero-slide" style="background-color:#1c0c00;">
+        <div class="hero-slide-content">
+          <p class="hero-tag">Trending Now</p>
+          <h1 class="hero-title">Top It Off<br/><em>With Confidence</em></h1>
+          <p class="hero-sub">Crop tops, florals, off-shoulder & more to define your vibe</p>
+          <div class="hero-btns">
+            <a href="#tops" class="btn btn-gold">Shop Tops</a>
+            <a href="#new" class="btn btn-outline">New Arrivals</a>
+          </div>
+        </div>
+        <div class="hero-visual tops-hero"></div>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <button class="dot active" data-index="0"></button>
+      <button class="dot" data-index="1"></button>
+      <button class="dot" data-index="2"></button>
+    </div>
+    <button class="hero-arrow prev" id="heroPrev">&#8249;</button>
+    <button class="hero-arrow next" id="heroNext">&#8250;</button>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>✦ Free Shipping Over ₹799</span>
+      <span>✦ New Drops Every Monday</span>
+      <span>✦ Easy 15-Day Returns</span>
+      <span>✦ Premium Fabrics</span>
+      <span>✦ Designer Fits</span>
+      <span>✦ COD Available</span>
+      <span>✦ Free Shipping Over ₹799</span>
+      <span>✦ New Drops Every Monday</span>
+      <span>✦ Easy 15-Day Returns</span>
+      <span>✦ Premium Fabrics</span>
+      <span>✦ Designer Fits</span>
+      <span>✦ COD Available</span>
+    </div>
+  </div>
+
+  <!-- ===================== CATEGORY TILES ===================== -->
+  <section class="cat-tiles" id="new">
+    <div class="container">
+      <div class="section-hd">
+        <p class="section-label">Explore</p>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-sub">Curated picks for every mood and occasion</p>
+      </div>
+      <div class="tiles-grid">
+        <a href="#kurtis" class="tile" id="tile-kurtis">
+          <div class="tile-bg tile-kurtis"></div>
+          <div class="tile-overlay"></div>
+          <div class="tile-info">
+            <h3>Kurtis</h3>
+            <span>52 Designs</span>
+          </div>
+        </a>
+        <a href="#jeans" class="tile tile-tall" id="tile-jeans">
+          <div class="tile-bg tile-jeans"></div>
+          <div class="tile-overlay"></div>
+          <div class="tile-info">
+            <h3>Jeans</h3>
+            <span>65 Styles</span>
+          </div>
+        </a>
+        <a href="#tops" class="tile" id="tile-tops">
+          <div class="tile-bg tile-tops"></div>
+          <div class="tile-overlay"></div>
+          <div class="tile-info">
+            <h3>Tops</h3>
+            <span>78 Picks</span>
+          </div>
+        </a>
+        <a href="#offers" class="tile" id="tile-offers">
+          <div class="tile-bg tile-offers"></div>
+          <div class="tile-overlay"></div>
+          <div class="tile-info">
+            <h3>Sale ✦</h3>
+            <span>Up to 60% Off</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KURTIS SECTION ===================== -->
+  <section class="products-sec" id="kurtis">
+    <div class="container">
+      <div class="section-hd">
+        <p class="section-label">Ethnic Elegance</p>
+        <h2 class="section-title">Kurti Collection</h2>
+        <p class="section-sub">From casual cotton to intricate silk – find your perfect kurti</p>
+      </div>
+      <div class="filter-bar" id="kurti-filters">
+        <button class="fbtn active" data-filter="all">All</button>
+        <button class="fbtn" data-filter="cotton">Cotton</button>
+        <button class="fbtn" data-filter="silk">Silk</button>
+        <button class="fbtn" data-filter="embroidered">Embroidered</button>
+        <button class="fbtn" data-filter="printed">Printed</button>
+        <button class="fbtn" data-filter="anarkali">Anarkali</button>
+      </div>
+      <div class="prod-grid" id="kurti-grid"></div>
+      <div class="sec-cta"><button class="btn btn-outline" id="loadMoreKurtis">Load More Kurtis</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== JEANS SECTION ===================== -->
+  <section class="products-sec alt-sec" id="jeans">
+    <div class="container">
+      <div class="section-hd">
+        <p class="section-label">Western Chic</p>
+        <h2 class="section-title">Jeans Collection</h2>
+        <p class="section-sub">Premium denim for every body type — street-ready or chic casual</p>
+      </div>
+      <div class="filter-bar" id="jeans-filters">
+        <button class="fbtn active" data-filter="all">All</button>
+        <button class="fbtn" data-filter="skinny">Skinny</button>
+        <button class="fbtn" data-filter="wide-leg">Wide Leg</button>
+        <button class="fbtn" data-filter="flared">Flared</button>
+        <button class="fbtn" data-filter="boyfriend">Boyfriend</button>
+        <button class="fbtn" data-filter="mom">Mom Fit</button>
+      </div>
+      <div class="prod-grid" id="jeans-grid"></div>
+      <div class="sec-cta"><button class="btn btn-outline" id="loadMoreJeans">Load More Jeans</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== TOPS SECTION ===================== -->
+  <section class="products-sec" id="tops">
+    <div class="container">
+      <div class="section-hd">
+        <p class="section-label">Everyday Glam</p>
+        <h2 class="section-title">Tops Collection</h2>
+        <p class="section-sub">Chic, comfy & effortlessly stylish – tops for every mood</p>
+      </div>
+      <div class="filter-bar" id="tops-filters">
+        <button class="fbtn active" data-filter="all">All</button>
+        <button class="fbtn" data-filter="crop">Crop</button>
+        <button class="fbtn" data-filter="floral">Floral</button>
+        <button class="fbtn" data-filter="off-shoulder">Off-Shoulder</button>
+        <button class="fbtn" data-filter="solid">Solid</button>
+        <button class="fbtn" data-filter="oversized">Oversized</button>
+      </div>
+      <div class="prod-grid" id="tops-grid"></div>
+      <div class="sec-cta"><button class="btn btn-outline" id="loadMoreTops">Load More Tops</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== OFFERS BANNER ===================== -->
+  <section class="offers-band" id="offers">
+    <div class="offers-inner">
+      <div class="offer-card" id="offer1">
+        <div class="offer-content">
+          <span class="offer-tag">Limited Time</span>
+          <h3>FLAT 30% OFF</h3>
+          <p>On all Kurtis above ₹999</p>
+          <a href="#kurtis" class="btn btn-gold">Claim Offer</a>
+        </div>
+        <div class="offer-visual ov-kurti"></div>
+      </div>
+      <div class="offer-card" id="offer2">
+        <div class="offer-content">
+          <span class="offer-tag">Weekend Deal</span>
+          <h3>BUY 2 GET 1</h3>
+          <p>On all Tops & Jeans</p>
+          <a href="#tops" class="btn btn-gold">Shop Now</a>
+        </div>
+        <div class="offer-visual ov-tops"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER ===================== -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div>
+        <h2>Stay in the Fashion Loop</h2>
+        <p>Get exclusive deals, new arrivals & styling tips straight to your inbox.</p>
+      </div>
+      <form class="nl-form" id="nlForm">
+        <input type="email" id="nlEmail" placeholder="Your email address" required />
+        <button class="btn btn-gold" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-t">Threads</span><span class="logo-amp">&</span><span class="logo-co">Co</span></div>
+        <p>Premium women's fashion for the modern Indian woman. Style that speaks confidence.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Pinterest">📌</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#kurtis">Kurtis</a></li>
+          <li><a href="#jeans">Jeans</a></li>
+          <li><a href="#tops">Tops</a></li>
+          <li><a href="#new">New Arrivals</a></li>
+          <li><a href="#offers">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Threads & Co. Made with ♥ in India.</p>
+      <div class="payments"><span>💳</span><span>🏧</span><span>📱</span><span>💰</span></div>
+    </div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR ===================== -->
+  <div class="side-overlay" id="sideOverlay"></div>
+  <aside class="cart-side" id="cartSide">
+    <div class="cart-hd">
+      <h3>Cart (<span id="cartCount">0</span>)</h3>
+      <button id="closeCartSide" aria-label="Close">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty">
+        <span>🛍️</span>
+        <p>Your cart is empty</p>
+        <a href="#kurtis" class="btn btn-gold">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-ft" id="cartFt" style="display:none">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:12px">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===================== PRODUCT MODAL ===================== -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="product-modal" id="productModal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-img-wrap">
+      <img id="modalImg" src="" alt="Product" />
+    </div>
+    <div class="modal-info">
+      <span class="modal-badge" id="modalBadge"></span>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-price-row">
+        <span class="modal-price" id="modalPrice"></span>
+        <span class="modal-orig" id="modalOrig"></span>
+        <span class="modal-disc" id="modalDisc"></span>
+      </div>
+      <div class="modal-sizes">
+        <p>Select Size:</p>
+        <div class="size-btns" id="sizeBtns"></div>
+      </div>
+      <div class="modal-colors">
+        <p>Colors:</p>
+        <div class="color-swatches" id="colorSwatches"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="modalAddCart">Add to Cart</button>
+        <button class="btn btn-outline" id="modalWishlist">♡ Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
